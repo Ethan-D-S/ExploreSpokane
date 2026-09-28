@@ -1,6 +1,30 @@
 # team02
 
+## Day 1 Plan
+Jenna - Team Lead + coding
+Ethan - Team Lead + coding
+Shadab - coding
 
+Demi - UI/UX
+Yevhen - UI/UX
+
+Dakotah - Planning/Ideation & Research
+Tristan - Planning/Ideation & Research
+
+Lucian - TBD
+Kaumaka - TBD
+
+## Blockers (what we need to move forward)
+
+1. A UI sketch
+2. App flow (what features will we have?)
+3. Resources (free ones!)
+- Geographic Map API
+- Hiking trails API
+- Weather API
+- Time API
+- Parks API
+- Etc.
 
 ## Getting started
 
