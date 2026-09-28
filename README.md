@@ -14,7 +14,7 @@ Tristan - Planning/Ideation & Research
 Lucian - TBD
 Kaumaka - TBD
 
-## Blockers (what we need to move forward)
+### Blockers (what we need to move forward)
 
 1. A UI sketch
 2. App flow (what features will we have?)
@@ -26,7 +26,7 @@ Kaumaka - TBD
 - Parks API
 - Etc.
 
-## Getting started
+## Gitlab getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
