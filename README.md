@@ -1,6 +1,11 @@
 # team02
 
 ## Day 1 Plan
+### Project
+What Spokane Offers Page*
+Show people what the Lands Council protects by drawing attention to the natural beauty of Spokane. A website for areas for hiking trails, scenic overlooks, or fishing spots. Showing people what there is around them to protect.
+
+### Team roles
 Jenna - Team Lead + coding
 Ethan - Team Lead + coding
 Shadab - coding
