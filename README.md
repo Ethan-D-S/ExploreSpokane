@@ -16,7 +16,8 @@ Yevhen - UI/UX
 Dakotah - Planning/Ideation & Research
 Tristan - Planning/Ideation & Research
 
-Lucian - TBD
+Lucian - Resource Gathering (APIs)
+
 Kaumaka - TBD
 
 ### Blockers (what we need to move forward)
