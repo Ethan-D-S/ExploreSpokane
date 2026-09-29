@@ -82,3 +82,8 @@ The backend stores API keys, hidden from users. To fetch from third-party APIs, 
 - **`.env`** — holds secrets (like API keys) for the backend. Not committed to git, unlike `package.json` and `tsconfig.json`.
 
 - **`.gitignore`** — a single copy at the repo root, excluding `node_modules/`, `.env`, and build output from git across both `frontend` and `backend`.
+
+## APIs and Data
+
+- **`open-meteo`** - Weather. npm native package install. No API key.
+- **`TrailSplits`** - Trails. no native npm package, use Express routes to fetch data. No API key. Can work with MapLibreGL JS to create interactive, 3D or 2D maps.
