@@ -40,3 +40,11 @@ app.get('/api/weather', async (req, res) => {
     res.status(502).json({ error: 'Failed to fetch weather data' });
   }
 });
+
+export interface WeatherResponse {
+  current_weather: {
+    temperature: number;
+    windspeed: number;
+    weathercode: number;
+  };
+}
