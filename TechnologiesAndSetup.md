@@ -2,10 +2,11 @@
 
 This project has two independent halves, each with its own dependencies:
 
-- `frontend/test_app` — React + TypeScript, built with Vite (runs in the browser)
+- `frontend` — React + TypeScript, built with Vite (runs in the browser)
 - `backend` — Node.js + Express + TypeScript (runs as a local server)
 
 They communicate over HTTP; they do **not** share a `package.json` or `node_modules`.
+They do share a `.gitignore`.
 
 ## Prerequisites
 
@@ -19,10 +20,10 @@ git clone <repo-url>
 cd CBW26
 ```
 
-This is one repo, but it contains two separate npm packages — `frontend/test_app` and `backend` each have their own dependency list, so each needs its own `npm install`:
+This is one repo, but it contains two separate npm packages — `frontend` and `backend` each have their own dependency list, so each needs its own `npm install`:
 
 ```bash
-cd frontend/test_app
+cd frontend
 npm install
 
 cd ../../backend
