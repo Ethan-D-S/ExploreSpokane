@@ -42,7 +42,7 @@ app.get('/api/weather', async (req, res) => {
 });
 
 // shared interface w/ frontend
-export interface WeatherResponse {
+interface WeatherResponse {
   current_weather: {
     temperature: number;
     windspeed: number;
