@@ -22,10 +22,8 @@
 
 -----------------------
 ## Day 3 Plan, Wednesday
-### Ethan and Jenna 
-- Make progress on Frontend and Backend
 
-### Ethan, and Shadab
+### Ethan and Shadab
 - Continue making progress on web app.
 - Send a video screen recording of the current state of the app to the Teams groupchat
 
@@ -35,6 +33,8 @@
 - look at the folders, reflect on what purpose each file serves, and how React components come into play
 - Write a paragraph explaining your thoughts, findings, and questions you have, and send it to Jenna on Teams
 
+### Ethan and Jenna -  SWE class (1:55 PM)
+- Make progress on Frontend and Backend
 ----------------------
 ## Day 2 Plan, Tuesday
 
