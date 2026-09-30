@@ -11,7 +11,7 @@ function Header() {
   return (
     <header className="header">
       <a className="home-link" href="#home" aria-label="Home">
-        Spokane
+       Home
       </a>
       <nav aria-label="Main navigation">
         {navigationItems.map((item) => (
