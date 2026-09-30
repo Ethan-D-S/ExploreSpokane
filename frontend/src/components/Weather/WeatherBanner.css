@@ -1,0 +1,31 @@
+.weather-widget {
+  --widget-bg: rgba(255, 255, 255, 0.15);
+  --widget-radius: 24px;
+  --widget-padding: 1rem 1.5rem;
+  --widget-text: #2a2a2a;
+  --widget-location-color: #5a5a5a;
+
+  position: fixed;
+  top: 5.7rem;
+  right: 1.5rem;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  width: 280px;
+  background: var(--widget-bg);
+  color: var(--widget-text);
+  border-radius: var(--widget-radius);
+  padding: var(--widget-padding);
+
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.weather-widget__icon {
+  font-size: 3rem;
+}
