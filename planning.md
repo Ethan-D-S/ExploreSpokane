@@ -10,39 +10,47 @@
 - Parks API
 - Etc.
 
+----------------------
+## Day 4 Plan, Thursday
+
+### Yevhen
+- Submit photos by the end of day
+
+### Demi
+- Give feedback on the current state of the UI/UX to check if we are moving in the right direction
+- Refine the UI/UX design schema if needed, and will send design refinements in the Teams groupchat to reflect the direction of the project
+
 -----------------------
 ## Day 3 Plan, Wednesday
-### Ethan and Jenna - Algorithms class (8:00 AM)
+### Ethan and Jenna 
 - Make progress on Frontend and Backend
 
-### Demi, Ethan, and Shadab - Data Structures class (9:05 AM)
-- Ethan and Shadab will gather input/feedback from Demi on the current state of the UI/UX to check if we are moving in the right direction
-- Demi will refine the UI/UX design schema if needed, and will send design refinements in the Teams groupchat to reflect the direction of the project
-- Shadab and Ethan will work on adjustments and continue making progress on web app.
-- Shadab and Ethan will send a video screen recording of the current state of the app to the Teams groupchat
+### Ethan, and Shadab
+- Continue making progress on web app.
+- Send a video screen recording of the current state of the app to the Teams groupchat
 
-### Yevhen, Tristan, and Lucian - CS 1 class (12:50 PM)
+### Yevhen, Tristan, Kaumaka, and Lucian - CS 1 class (12:50 PM)
 - watch this video https://www.youtube.com/watch?v=00AkMN9IAAY 
-- set up your coding environment, clone this whitgit repository into your computer
+- set up your coding environment, clone the whitgit repository into your computer
 - look at the folders, reflect on what purpose each file serves, and how React components come into play
 - Write a paragraph explaining your thoughts, findings, and questions you have, and send it to Jenna on Teams
 
 ----------------------
 ## Day 2 Plan, Tuesday
 
-### Tristand and Dakotah
+### Tristand and Dakotah - DONE
 - Deliver *App Flow document* by 8 AM
 
-### Ethan and Dakotah - CS Ethics class (8 AM)
+### Ethan and Dakotah - CS Ethics class (8 AM) - DONE
 - Use the *App Flow document* to make a plan for organizing the backend.
 
-### Yevhen
+### Yevhen - DONE
 - Send Jenna a list of the locations you are planning on going to, to take pictures of Spokane. These pictures will be put on the website. This list should have locations AND the dates and times you will have the pictures ready by. 
 
-### Demi
+### Demi 
 - Deliver *UI design* by end of day
 
-### Lucian
+### Lucian - DONE
 - Deliver *Resources document* by end of day
 
 ### Jenna
