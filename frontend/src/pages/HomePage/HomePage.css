@@ -1,4 +1,4 @@
-.home-page {
+.home {
   align-items: flex-end;
   background-image: linear-gradient(180deg, rgba(16, 28, 26, 0.62), rgba(16, 28, 26, 0.16) 42%, rgba(16, 28, 26, 0.72)), url('/Mirabeau-Park--1024x673.webp');
   background-position: center;
@@ -8,9 +8,9 @@
   padding: clamp(7rem, 18vh, 11rem) clamp(1.25rem, 10vw, 10rem) clamp(3rem, 10vh, 7rem);
 }
 
-.home-page__content { max-width: 48rem; }
+.content { max-width: 48rem; }
 
-.home-page__eyebrow {
+.eyebrow {
   font-family: Arial, sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.18em;
