@@ -1,39 +1,41 @@
-### Current Blockers (what we need to move forward)
-
-1. A UI sketch
-2. App flow (what features will we have?)
-3. Resources (free ones!)
-- Geographic Map API
-- Hiking trails API
-- Weather API
-- Time API
-- Parks API
-- Etc.
 
 ----------------------
 ## Day 4 Plan, Thursday
-
-### Yevhen
-- Submit photos by the end of day
-
-### Demi
-- Give feedback on the current state of the UI/UX to check if we are moving in the right direction
-- Refine the UI/UX design schema if needed, and will send design refinements in the Teams groupchat to reflect the direction of the project
-
------------------------
-## Day 3 Plan, Wednesday
 
 ### Ethan and Shadab
 - Continue making progress on web app.
 - Send a video screen recording of the current state of the app to the Teams groupchat
 
-### Yevhen, Tristan, Kaumaka, and Lucian - CS 1 class (12:50 PM)
+### Dakotah
+- Make UML diagram of the backend, due by Friday at noon
+
+### Kaumaka 
+- Make UML diagram of the frontend, due by Friday at noon
+
+### Yevhen
+- Submit photos by the end of day
+
+### Demi
+- Give feedback on the current state of the UI/UX to check if we are moving in the right direction. Write message on Teams about suggestions by the end of the day.
+- Refine the UI/UX design schema if needed, and will send design refinements in the Teams groupchat to reflect the direction of the project
+
+### Tristan, Kaumaka, and Lucian
+- Write a paragraph explaining your thoughts, findings, and questions you have about the repo and the React video you watched yesterday (refer to Day 3 plan), and send it to Jenna on Teams
+
+-----------------------
+## Day 3 Plan, Wednesday
+
+### Ethan and Shadab - DEFERRED
+- Continue making progress on web app.
+- Send a video screen recording of the current state of the app to the Teams groupchat
+
+### Yevhen, Tristan, Kaumaka, and Lucian - CS 1 class (12:50 PM) - DEFERRED
 - watch this video https://www.youtube.com/watch?v=00AkMN9IAAY 
 - set up your coding environment, clone the whitgit repository into your computer
 - look at the folders, reflect on what purpose each file serves, and how React components come into play
 - Write a paragraph explaining your thoughts, findings, and questions you have, and send it to Jenna on Teams
 
-### Ethan and Jenna -  SWE class (1:55 PM)
+### Ethan and Jenna -  SWE class (1:55 PM) - DONE
 - Make progress on Frontend and Backend
 ----------------------
 ## Day 2 Plan, Tuesday
@@ -47,13 +49,13 @@
 ### Yevhen - DONE
 - Send Jenna a list of the locations you are planning on going to, to take pictures of Spokane. These pictures will be put on the website. This list should have locations AND the dates and times you will have the pictures ready by. 
 
-### Demi 
+### Demi - DONE
 - Deliver *UI design* by end of day
 
 ### Lucian - DONE
 - Deliver *Resources document* by end of day
 
-### Jenna
+### Jenna - DONE
 - Define main frontend components
 
 ----------------------
