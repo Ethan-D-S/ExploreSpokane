@@ -16,7 +16,7 @@
 - Give feedback on the current state of the UI/UX to check if we are moving in the right direction. Write message on Teams about suggestions by the end of the day.
 - Refine the UI/UX design schema if needed, and will send design refinements in the Teams groupchat to reflect the direction of the project
 
-### Yevhen, Tristan, Kaumaka, and Lucian
+### Tristan, Kaumaka, and Lucian
 - Write a paragraph explaining your thoughts, findings, and questions you have about the repo and the React video you watched yesterday (refer to Day 3 plan), and send it to Jenna on Teams
 
 -----------------------
