@@ -15,6 +15,7 @@ import {
 registerPmtilesProtocol()
 
 function TrailMap() {
+  
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
 
