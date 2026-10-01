@@ -39,14 +39,14 @@ app.get('/api/weather', async (req, res) => {
   }
 });
 
-// Weather interface 
-interface WeatherResponse {
-  current_weather: {
-    temperature: number;
-    windspeed: number;
-    weathercode: number;
-  };
-}
+// // Weather interface 
+// interface WeatherResponse {
+//   current_weather: {
+//     temperature: number;
+//     windspeed: number;
+//     weathercode: number;
+//   };
+// }
 
 // TRAILS - trailsplits
 app.get('/api/trails', async (req, res) => {

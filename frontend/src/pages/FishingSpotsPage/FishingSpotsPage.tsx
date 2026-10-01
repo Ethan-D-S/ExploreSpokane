@@ -1,4 +1,5 @@
 import './FishingSpotsPage.css'
+import FishingMap from '../../components/FishingMap/FishingMap.tsx'
 
 function FishingSpotsPage() {
   return (
@@ -9,6 +10,7 @@ function FishingSpotsPage() {
       </div>
       <div className="fishing-feature">
         <div className="fishing-image" />
+        <FishingMap />
       </div>
     </section>
   )
