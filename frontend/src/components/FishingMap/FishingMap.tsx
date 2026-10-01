@@ -9,6 +9,7 @@ import {
   FISHING_MAP_STYLE_URL,
   registerPmtilesProtocol,
   addFishingSpotLayer,
+  addFishingSpotClickHandler,
 } from './FishingMap'
 
 registerPmtilesProtocol()
@@ -31,6 +32,7 @@ function FishingMap() {
 
     map.on('load', () => {
       addFishingSpotLayer(map, FISHING_SPOTS)
+      addFishingSpotClickHandler(map)
     })
 
     return () => {

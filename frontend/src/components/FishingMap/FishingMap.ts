@@ -1,4 +1,4 @@
-import { Map as MapLibreMap, addProtocol } from 'maplibre-gl'
+import { Map as MapLibreMap, Popup, addProtocol } from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
 
 export interface FishingSpot {
@@ -8,6 +8,7 @@ export interface FishingSpot {
   latitude: number
 }
 
+// Trails found at https://www.visitspokane.com/things-to-do/recreation/fishing/
 export const FISHING_SPOTS: FishingSpot[] = [
   {
     id: 1,
@@ -134,5 +135,47 @@ export function addFishingSpotLayer(
     paint: {
       'text-color': '#ffffff',
     },
+  })
+}
+
+export function addFishingSpotClickHandler(map: MapLibreMap): void {
+  map.on('click', 'fishing-spot-circles', (event) => {
+    const feature = event.features?.[0]
+
+    if (!feature) return
+
+    const name = feature.properties?.name
+    const coordinates = (feature.geometry as GeoJSON.Point).coordinates
+
+    if (!name) return
+
+    const [longitude, latitude] = coordinates
+
+    const directionsUrl =
+      `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`
+
+    new Popup()
+        .setLngLat(event.lngLat)
+        .setHTML(`
+            <div class="fishing-popup">
+            <p style="color: blue;"> <strong>${name}</strong> </p>
+            <a
+                href="${directionsUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Directions with Google Maps
+            </a>
+            </div>
+  `)
+  .addTo(map)
+  })
+
+  map.on('mouseenter', 'fishing-spot-circles', () => {
+    map.getCanvas().style.cursor = 'pointer'
+  })
+
+  map.on('mouseleave', 'fishing-spot-circles', () => {
+    map.getCanvas().style.cursor = ''
   })
 }

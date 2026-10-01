@@ -16,3 +16,29 @@
     --map-height: 280px;
   }
 }
+
+.fishing-popup {
+  padding: 4px;
+}
+
+.fishing-popup strong {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.fishing-popup a {
+  font-size: 16px;
+  color: #4f46a5;
+}
+
+.maplibregl-popup-content {
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.maplibregl-popup-close-button {
+  font-size: 20px;
+  padding: 6px 10px;
+}
