@@ -1,23 +1,86 @@
 .hiking-page {
-  align-items: flex-end;
-  background-image: linear-gradient(180deg, rgba(16, 28, 26, 0.6), rgba(16, 28, 26, 0.18) 45%, rgba(16, 28, 26, 0.78)), url('/home-background.webp');
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(16, 28, 26, 0.6),
+      rgba(16, 28, 26, 0.18) 45%,
+      rgba(16, 28, 26, 0.78)
+    ),
+    url('/home-background.webp');
   background-position: center;
   background-size: cover;
-  display: flex;
   min-height: 100svh;
-  padding: clamp(7rem, 18vh, 11rem) clamp(1.25rem, 10vw, 10rem) clamp(3rem, 10vh, 7rem);
+  padding: clamp(7rem, 14vh, 10rem) clamp(1.25rem, 8vw, 8rem) 5rem;
   width: 100%;
 }
 
-.hiking-content { max-width: 48rem; }
+.hiking-content {
+  width: 100%;
+  max-width: 90rem;
+  margin: 0 auto;
+}
 
 .hiking-page h1 {
-  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  font-size: clamp(3.5rem, 8vw, 7rem);
   font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 0.9;
-  margin: 0;
-  max-width: 10ch;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.hiking-page h1 span { display: block; font-style: italic; }
+.hiking-page h1 span {
+  font-style: italic;
+}
+
+/* MAP */
+
+.hiking-content .trail-map {
+  width: 100%;
+  height: clamp(450px, 60vh, 650px);
+  border-radius: 16px;
+}
+
+/* MESSAGE */
+
+.hiking-message {
+  display: flex;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 16px;
+  background: rgba(136, 133, 133, 0.10);
+}
+
+.hiking-message strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.hiking-message p {
+  margin: 0;
+  color: rgba(232, 220, 220, 0.955);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .hiking-page {
+    padding-bottom: 3rem;
+  }
+
+  .hiking-page h1 {
+    font-size: clamp(3rem, 16vw, 5rem);
+  }
+
+  .hiking-content .trail-map {
+    height: 450px;
+  }
+
+  .hiking-message {
+    padding: 1.25rem;
+  }
+}
