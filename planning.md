@@ -6,6 +6,9 @@
 - Continue making progress on web app.
 - Send a video screen recording of the current state of the app to the Teams groupchat
 
+### Dakotah
+- Make UML diagram of the backend, due by Friday at noon
+
 ### Yevhen
 - Submit photos by the end of day
 
