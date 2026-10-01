@@ -1,0 +1,11 @@
+.trail-map {
+  --map-width: 500px;
+  --map-height: 350px;
+  --map-radius: 16px;
+
+  width: var(--map-width);
+  height: var(--map-height);
+  border-radius: var(--map-radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
