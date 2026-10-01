@@ -1,10 +1,10 @@
 import './Header.css'
 
 const navigationItems = [
-  { label: 'Hiking Trails', href: '#' },
-  { label: 'Scenic Destinations', href: '#' },
-  { label: 'Fishing Spots', href: '#' },
-  { label: 'Help Center', href: '#' },
+  { id: 'hiking-trails', label: 'Hiking Trails', href: '#' },
+  { id: 'scenic-destinations', label: 'Scenic Destinations', href: '#' },
+  { id: 'fishing-spots', label: 'Fishing Spots', href: '#' },
+  { id: 'help-center', label: 'Help Center', href: '#' },
 ]
 
 function Header() {
@@ -15,7 +15,7 @@ function Header() {
       </a>
       <nav aria-label="Main navigation">
         {navigationItems.map((item) => (
-          <a className="nav-link" href={item.href} key={item.href}>
+          <a className="nav-link" href={item.href} key={item.id}>
             {item.label}
           </a>
         ))}

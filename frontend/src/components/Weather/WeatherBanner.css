@@ -52,6 +52,7 @@
   .weather-widget {
     top: 11.5rem;
     right: 1rem;
-    width: calc(100vw - 2rem);
+    width: fit-content;
+    max-width: calc(100vw - 2rem);
   }
 }
