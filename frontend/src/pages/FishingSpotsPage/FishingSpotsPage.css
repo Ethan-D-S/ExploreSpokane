@@ -1,11 +1,13 @@
 .fishing-page {
   background: #1f2928;
-  height: 100svh;
-  overflow: hidden;
-  padding: clamp(6rem, 12vh, 8rem) clamp(1.25rem, 5.5vw, 5rem) 2rem;
+  min-height: 100svh;
+  padding: clamp(6rem, 12vh, 8rem) clamp(1.25rem, 5.5vw, 5rem) 5rem;
 }
 
-.fishing-heading { max-width: 75rem; }
+.fishing-heading {
+  max-width: 75rem;
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+}
 
 .fishing-page h1 {
   font-family: Georgia, 'Times New Roman', serif;
@@ -15,18 +17,175 @@
   text-transform: uppercase;
 }
 
-.fishing-feature {
-  margin-top: clamp(1rem, 3vh, 2rem);
-}
-
 .fishing-image {
+  width: 100%;
   aspect-ratio: 3.8 / 1;
-  background-image: linear-gradient(rgba(22, 35, 34, 0.08), rgba(22, 35, 34, 0.08)), url('/home-background.webp');
+  background-image:
+    linear-gradient(rgba(22, 35, 34, 0.08), rgba(22, 35, 34, 0.08)),
+    url('/home-background.webp');
   background-position: center;
   background-size: cover;
+  border-radius: 16px;
+}
+
+/* Map + fishing spot descriptions */
+.fishing-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  gap: clamp(2rem, 4vw, 5rem);
+  margin-top: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.fishing-content .fishing-map {
+  width: 100%;
+  height: 600px;
+}
+
+/* Fishing spot list */
+
+.fishing-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.fishing-spot {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.fishing-spot:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.fishing-spot-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+  background: #3f4544;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.fishing-spot-copy h2 {
+  margin: 0 0 0.5rem;
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.fishing-spot-copy p {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Mobile */
+
+@media (max-width: 900px) {
+  .fishing-content {
+    grid-template-columns: 1fr;
+  }
+
+  .fishing-content .fishing-map {
+    height: 450px;
+  }
 }
 
 @media (max-width: 700px) {
-  .fishing-page h1 { font-size: clamp(3rem, 16vw, 5rem); }
-  .fishing-image { aspect-ratio: 2.4 / 1; }
+  .fishing-page {
+    padding-bottom: 3rem;
+  }
+
+  .fishing-page h1 {
+    font-size: clamp(3rem, 16vw, 5rem);
+  }
+
+  .fishing-image {
+    aspect-ratio: 2.4 / 1;
+    border-radius: 12px;
+  }
+
+  .fishing-content .fishing-map {
+    height: 350px;
+  }
+
+  .fishing-spot {
+    grid-template-columns: 36px 1fr;
+    gap: 0.75rem;
+    padding: 1.25rem 0;
+  }
+
+  .fishing-spot-number {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+}
+
+.fishing-regulations {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.fishing-regulations strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.fishing-regulations p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.fishing-regulations a {
+  flex-shrink: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f2928;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fishing-regulations a:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+  .fishing-regulations {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .fishing-regulations a {
+    width: 100%;
+    text-align: center;
+  }
 }
