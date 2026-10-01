@@ -24,7 +24,7 @@ h1 {
   letter-spacing: -0.045em;
   line-height: 0.9;
   margin: 0;
-  max-width: 10ch;
+  max-width: 15ch;
 }
 
 h1 span { display: block; font-style: italic; }

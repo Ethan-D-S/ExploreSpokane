@@ -6,8 +6,8 @@ function HomePage() {
       <div className="content">
         <p className="eyebrow"></p>
         <h1 id="home-title">
-          Discover the nature
-          <span>of Spokane</span>
+          Discover Nature
+          <span>in Spokane</span>
         </h1>
       </div>
     </section>
