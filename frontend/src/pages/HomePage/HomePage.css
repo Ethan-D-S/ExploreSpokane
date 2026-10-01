@@ -5,6 +5,7 @@
   background-size: cover;
   display: flex;
   min-height: 100svh;
+  width: 100%;
   padding: clamp(7rem, 18vh, 11rem) clamp(1.25rem, 10vw, 10rem) clamp(3rem, 10vh, 7rem);
 }
 

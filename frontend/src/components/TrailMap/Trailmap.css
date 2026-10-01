@@ -4,8 +4,15 @@
   --map-radius: 16px;
 
   width: var(--map-width);
+  max-width: 100%;
   height: var(--map-height);
   border-radius: var(--map-radius);
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 700px) {
+  .trail-map {
+    --map-height: 280px;
+  }
 }
