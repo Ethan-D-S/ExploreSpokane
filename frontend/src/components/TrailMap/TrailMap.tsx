@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import {Map as MapLibreMap } from 'maplibre-gl'
+import { Map as MapLibreMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './TrailMap.css'
 import {
@@ -8,7 +8,7 @@ import {
   MAP_ZOOM,
   MAP_STYLE_URL,
   registerPmtilesProtocol,
-  fetchTrailsGeoJSON,
+  fetchTrailsWithFullGeometry,
   addTrailLayer,
 } from './TrailMap'
 
@@ -31,7 +31,7 @@ function TrailMap() {
     mapRef.current = map
 
     map.on('load', () => {
-      fetchTrailsGeoJSON(SPOKANE_BBOX)
+      fetchTrailsWithFullGeometry(SPOKANE_BBOX)
         .then((geojson) => addTrailLayer(map, geojson))
         .catch((err) => console.error('Failed to load trails:', err))
     })

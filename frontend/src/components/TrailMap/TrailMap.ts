@@ -57,3 +57,29 @@ export function addTrailLayer(map: MapLibreMap, geojson: GeoJSON.FeatureCollecti
     },
   })
 }
+
+interface TrailListFeature {
+  properties: { osm_relation_id: number }
+  geometry: GeoJSON.Point
+}
+
+export async function fetchTrailsWithFullGeometry(bbox: BoundingBox): Promise<GeoJSON.FeatureCollection> {
+  // Step 1: get the lightweight list (points only) from the bbox search
+  const listGeoJSON = await fetchTrailsGeoJSON(bbox)
+  const listFeatures = listGeoJSON.features as unknown as TrailListFeature[]
+
+  // Step 2: fetch full geometry for each trail, in parallel
+  const fullFeatures = await Promise.all(
+    listFeatures.map(async (feature) => {
+      const id = feature.properties.osm_relation_id
+      const res = await fetch(`http://localhost:3000/api/trail-relation/${id}`)
+      if (!res.ok) throw new Error(`Relation ${id} responded ${res.status}`)
+      return res.json()
+    })
+  )
+
+  return {
+    type: 'FeatureCollection',
+    features: fullFeatures,
+  }
+}

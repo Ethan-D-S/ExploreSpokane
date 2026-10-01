@@ -99,3 +99,19 @@ app.get('/api/trail-pois', async (req, res) => {
     res.status(502).json({ error: 'Failed to fetch trailhead data' });
   }
 });
+
+// FULL TRAIL GEOMETRY, BY OSM RELATION ID
+app.get('/api/trail-relation/:osmId', async (req, res) => {
+  const { osmId } = req.params;
+
+  try {
+    const response = await fetch(`https://api.trailsplits.com/trails/v1/relation/${osmId}`);
+    if (!response.ok) {
+      return res.status(502).json({ error: 'Failed to fetch trail relation' });
+    }
+    const data = await response.json();
+    res.json(data);
+  } catch (err) {
+    res.status(502).json({ error: 'Failed to fetch trail relation' });
+  }
+});
