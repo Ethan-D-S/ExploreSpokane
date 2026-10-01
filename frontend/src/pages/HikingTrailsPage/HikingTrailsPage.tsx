@@ -1,13 +1,13 @@
-
+import './HikingTrailsPage.css'
 
 function HikingTrailsPage() {
   return (
-    <section className="home" id="home" aria-labelledby="home-title">
-      <div className="content">
-        <p className="eyebrow"></p>
-        <h1 id="home-title">
-          Discover the nature
-          <span>in Spokane</span>
+    <section className="hiking-page" id="hiking-trails" aria-labelledby="hiking-title">
+      <div className="hiking-content">
+        <p className="eyebrow">Find your next adventure!</p>
+        <h1 id="hiking-title">
+          Hiking
+          <span>Trails</span>
         </h1>
       </div>
     </section>
