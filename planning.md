@@ -9,6 +9,9 @@
 ### Dakotah
 - Make UML diagram of the backend, due by Friday at noon
 
+### Kaumaka 
+- Make UML diagram of the frontend, due by Friday at noon
+
 ### Yevhen
 - Submit photos by the end of day
 
