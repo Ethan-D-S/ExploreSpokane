@@ -1,0 +1,32 @@
+.fishing-page {
+  background: #1f2928;
+  height: 100svh;
+  overflow: hidden;
+  padding: clamp(6rem, 12vh, 8rem) clamp(1.25rem, 5.5vw, 5rem) 2rem;
+}
+
+.fishing-heading { max-width: 75rem; }
+
+.fishing-page h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  line-height: 0.9;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.fishing-feature {
+  margin-top: clamp(1rem, 3vh, 2rem);
+}
+
+.fishing-image {
+  aspect-ratio: 3.8 / 1;
+  background-image: linear-gradient(rgba(22, 35, 34, 0.08), rgba(22, 35, 34, 0.08)), url('/home-background.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+@media (max-width: 700px) {
+  .fishing-page h1 { font-size: clamp(3rem, 16vw, 5rem); }
+  .fishing-image { aspect-ratio: 2.4 / 1; }
+}

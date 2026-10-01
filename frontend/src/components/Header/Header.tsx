@@ -1,9 +1,9 @@
 import './Header.css'
 
 const navigationItems = [
-  { id: 'hiking-trails', label: 'Hiking Trails', href: '#' },
-  { id: 'scenic-destinations', label: 'Scenic Destinations', href: '#' },
-  { id: 'fishing-spots', label: 'Fishing Spots', href: '#' },
+  { id: 'hiking-trails', label: 'Hiking Trails', href: '#hiking-trails' },
+  { id: 'scenic-destinations', label: 'Scenic Destinations', href: '#scenic-destinations' },
+  { id: 'fishing-spots', label: 'Fishing Spots', href: '#fishing-spots' },
   { id: 'help-center', label: 'Help Center', href: '#' },
 ]
 
