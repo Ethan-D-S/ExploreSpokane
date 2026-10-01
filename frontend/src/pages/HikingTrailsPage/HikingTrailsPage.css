@@ -11,9 +11,7 @@
 
 .hiking-content { max-width: 48rem; }
 
-.hiking-page h1,
-.scenic-page h1,
-.fishing-page h1 {
+.hiking-page h1 {
   font-size: clamp(3.5rem, 9vw, 8.5rem);
   font-weight: 400;
   letter-spacing: -0.045em;
