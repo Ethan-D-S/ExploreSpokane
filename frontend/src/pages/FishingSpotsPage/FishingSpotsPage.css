@@ -22,7 +22,7 @@
   aspect-ratio: 3.8 / 2;
   background-image:
     linear-gradient(rgba(22, 35, 34, 0.08), rgba(22, 35, 34, 0.08)),
-    url('/photos/river.jpg');
+    url('/photos/bridge.jpg');
   background-position: center;
   background-size: cover;
   border-radius: 16px;
