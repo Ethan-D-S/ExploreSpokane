@@ -19,10 +19,10 @@
 
 .fishing-image {
   width: 100%;
-  aspect-ratio: 3.8 / 1;
+  aspect-ratio: 3.8 / 2;
   background-image:
     linear-gradient(rgba(22, 35, 34, 0.08), rgba(22, 35, 34, 0.08)),
-    url('/home-background.webp');
+    url('/photos/river.jpg');
   background-position: center;
   background-size: cover;
   border-radius: 16px;

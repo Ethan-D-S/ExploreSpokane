@@ -3,10 +3,10 @@ import ScenicMap from '../../components/ScenicMap/ScenicMap.tsx'
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal'
 
 const backgroundImages = [
-  '/home-background.webp',
-  '/Mirabeau-Park--1024x673.webp',
-  '/home-background.webp',
-  '/Mirabeau-Park--1024x673.webp',
+  '/photos/deer.jpg',
+  '/photos/prairie.jpg',
+  '/photos/river.jpg',
+  '/photos/tree.jpg',
 ]
 
 const destinations = [
