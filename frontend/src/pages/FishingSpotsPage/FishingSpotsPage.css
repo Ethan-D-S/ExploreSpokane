@@ -23,7 +23,7 @@
   aspect-ratio: 3.2 / 1;
   background-image:
     linear-gradient(rgba(22, 35, 34, 0.08), rgba(22, 35, 34, 0.08)),
-    url('/home-background.webp');
+    url('/photos/bridge.jpg');
   background-position: center;
   background-size: cover;
   border-radius: 16px;

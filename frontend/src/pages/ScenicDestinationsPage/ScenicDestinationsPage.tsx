@@ -4,10 +4,10 @@ import ScrollReveal from '../../components/ScrollReveal/ScrollReveal'
 import ScrollHint from '../../components/ScrollHint/ScrollHint'
 
 const backgroundImages = [
-  '/home-background.webp',
-  '/Mirabeau-Park--1024x673.webp',
-  '/home-background.webp',
-  '/Mirabeau-Park--1024x673.webp',
+  '/photos/deer.jpg',
+  '/photos/prairie.jpg',
+  '/photos/river.jpg',
+  '/photos/tree.jpg',
 ]
 
 const destinations = [

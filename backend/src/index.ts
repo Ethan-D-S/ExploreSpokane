@@ -74,6 +74,64 @@ app.get('/api/trails', async (req, res) => {
   }
 });
 
+// INDIVIDUAL WALKING PATHS, INCLUDING TRAILS THAT ARE NOT PART OF A NAMED ROUTE RELATION
+app.get('/api/hiking-paths', async (req, res) => {
+  const { min_lat, min_lng, max_lat, max_lng } = req.query;
+  const bounds = [min_lat, min_lng, max_lat, max_lng].map(Number);
+
+  if (bounds.some((value) => !Number.isFinite(value)) || bounds[0] >= bounds[2] || bounds[1] >= bounds[3]) {
+    return res.status(400).json({ error: 'A valid min_lat, min_lng, max_lat, max_lng bbox is required' });
+  }
+
+  const [south, west, north, east] = bounds;
+  const area = (north - south) * (east - west);
+  if (area > 1) return res.status(400).json({ error: 'Requested hiking-path area is too large' });
+
+  const query = `[out:json][timeout:25];way["highway"="path"]` +
+    `["access"!~"^(no|private)$"]["foot"!~"^(no|private)$"]` +
+    `(${south},${west},${north},${east});out geom;`;
+  const pavedSurfaces = new Set(['asphalt', 'concrete', 'concrete:plates', 'paved', 'paving_stones']);
+
+  try {
+    const response = await fetch('https://overpass-api.de/api/interpreter', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        'User-Agent': 'SpokaneHikingTrailsMap/1.0 (OpenStreetMap data client)',
+      },
+      body: new URLSearchParams({ data: query }),
+    });
+    if (!response.ok) return res.status(502).json({ error: `OpenStreetMap Overpass returned ${response.status}` });
+
+    const data = await response.json() as {
+      elements?: Array<{ id: number; tags?: Record<string, string>; geometry?: Array<{ lon: number; lat: number }> }>;
+    };
+    const features = (data.elements ?? []).flatMap((way) => {
+      if (!way.geometry || way.geometry.length < 2) return [];
+      const geometry = way.geometry;
+      const lengthMeters = geometry.slice(1).reduce((total, point, index) => {
+        const previous = geometry[index];
+        const lat = (point.lat + previous.lat) / 2;
+        const dx = (point.lon - previous.lon) * 111_320 * Math.cos(lat * Math.PI / 180);
+        const dy = (point.lat - previous.lat) * 110_540;
+        return total + Math.hypot(dx, dy);
+      }, 0);
+      const surface = way.tags?.surface?.toLowerCase();
+      if (lengthMeters < 75 || (surface && pavedSurfaces.has(surface))) return [];
+      return [{
+        type: 'Feature' as const,
+        id: way.id,
+        properties: { ...way.tags, osm_way_id: way.id },
+        geometry: { type: 'LineString' as const, coordinates: geometry.map(({ lon, lat }) => [lon, lat]) },
+      }];
+    });
+    res.json({ type: 'FeatureCollection', features });
+  } catch (err) {
+    console.error('Failed to fetch individual hiking paths:', err);
+    res.status(502).json({ error: 'Failed to fetch individual hiking paths from OpenStreetMap' });
+  }
+});
+
 // TRAILHEAD-STYLE POIS
 app.get('/api/trail-pois', async (req, res) => {
   const { min_lat, min_lon, max_lat, max_lon, kind, limit } = req.query;
