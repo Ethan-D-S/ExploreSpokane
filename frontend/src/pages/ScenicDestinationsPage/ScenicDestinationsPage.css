@@ -136,7 +136,19 @@
   margin: 0;
 }
 
-/* MOBILE */
+@media (max-width: 900px) {
+  .scenic-content {
+    grid-template-columns: 1fr;
+  }
+
+  .scenic-content .scenic-map {
+    height: 450px;
+  }
+
+  .scenic-list {
+    max-height: 250px;
+  }
+}
 
 @media (max-width: 700px) {
   .scenic-heading {
@@ -172,4 +184,58 @@
   .scenic-list {
     max-height: 250px;
   }
+}
+
+/* The map section follows the hero */
+.scenic-map-section {
+  background: #1f2928;
+  min-height: 100svh;
+  width: 100%;
+}
+
+.scenic-map-section .scenic-content {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  z-index: auto;
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: clamp(4rem, 10vh, 8rem) clamp(1.25rem, 8vw, 8rem);
+}
+
+.scenic-map-section .scenic-map {
+  height: 600px;
+}
+
+.scenic-map-section .scenic-list {
+  max-height: 600px;
+}
+
+.scenic-map-section .scenic-destination {
+  padding: 1.5rem 0;
+}
+
+.scenic-map-section .scenic-destination-copy h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.scenic-map-section .scenic-destination-copy p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.destination {
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .scenic-map-section .scenic-map { height: 450px; }
+  .scenic-map-section .scenic-list { max-height: 450px; }
+}
+
+@media (max-width: 700px) {
+  .scenic-map-section .scenic-map { height: 350px; }
+  .scenic-map-section .scenic-list { max-height: 350px; }
 }

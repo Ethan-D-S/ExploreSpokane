@@ -1,5 +1,6 @@
 import './FishingSpotsPage.css'
 import FishingMap from '../../components/FishingMap/FishingMap.tsx'
+import ScrollReveal from '../../components/ScrollReveal/ScrollReveal'
 
 const fishingSpots = [
   {
@@ -66,19 +67,17 @@ const fishingSpots = [
 
 function FishingSpotsPage() {
   return (
-    <section
-      className="fishing-page"
-      id="fishing-spots"
-      aria-labelledby="fishing-title"
-    >
-      <div className="fishing-heading">
-        <p className="eyebrow">Cast a line</p>
-        <h1 id="fishing-title">Fishing Spots</h1>
-      </div>
+    <div className="fishing-layout" id="fishing-spots">
+      <section className="fishing-page" aria-labelledby="fishing-title">
+        <div className="fishing-heading">
+          <p className="eyebrow">Cast a line</p>
+          <h1 id="fishing-title">Fishing Spots</h1>
+        </div>
+        <div className="fishing-image" />
+      </section>
 
-      <div className="fishing-image" />
-
-      <div className="fishing-regulations">
+      <ScrollReveal className="fishing-map-section" aria-label="Fishing spots map">
+        <div className="fishing-regulations">
         <div>
           <strong>Before you cast a line</strong>
           <p>
@@ -95,9 +94,8 @@ function FishingSpotsPage() {
           Check Washington fishing regulations
           <span aria-hidden="true"> ↗</span>
         </a>
-      </div>
-
-      <div className="fishing-content">
+        </div>
+        <div className="fishing-content">
         <FishingMap />
 
         <div className="fishing-list">
@@ -112,8 +110,9 @@ function FishingSpotsPage() {
             </article>
           ))}
         </div>
-      </div>
-    </section>
+        </div>
+      </ScrollReveal>
+    </div>
   )
 }
 

@@ -1,5 +1,6 @@
 import './ScenicDestinationsPage.css'
 import ScenicMap from '../../components/ScenicMap/ScenicMap.tsx'
+import ScrollReveal from '../../components/ScrollReveal/ScrollReveal'
 
 const backgroundImages = [
   '/home-background.webp',
@@ -73,50 +74,49 @@ const destinations = [
 
 function ScenicDestinationsPage() {
   return (
-    <section
-      className="scenic-page"
-      id="scenic-destinations"
-      aria-labelledby="scenic-title"
-    >
-      <div className="destination-grid">
-        {backgroundImages.map((image, index) => (
-          <div
-            className="destination"
-            key={index}
-            style={{ backgroundImage: `url(${image})` }}
-          />
-        ))}
-      </div>
-
-      <div className="scenic-overlay" />
-
-      <div className="scenic-heading">
-        <p className="eyebrow">Beautiful places for your soul</p>
-
-        <h1 id="scenic-title">
-          Scenic <span>Destinations</span>
-        </h1>
-      </div>
-
-      <div className="scenic-content">
-        <ScenicMap />
-
-        <div className="scenic-list">
-          {destinations.map((destination) => (
-            <article className="scenic-destination" key={destination.id}>
-              <div className="scenic-destination-number">
-                {destination.id}
-              </div>
-
-              <div className="scenic-destination-copy">
-                <h2>{destination.name}</h2>
-                <p>{destination.description}</p>
-              </div>
-            </article>
+    <div className="scenic-layout" id="scenic-destinations">
+      <section className="scenic-page" aria-labelledby="scenic-title">
+        <div className="destination-grid">
+          {backgroundImages.map((image, index) => (
+            <div
+              className="destination"
+              key={image + index}
+              style={{ backgroundImage: `url(${image})` }}
+            />
           ))}
         </div>
-      </div>
-    </section>
+
+        <div className="scenic-overlay" />
+
+        <div className="scenic-heading">
+          <p className="eyebrow">Beautiful places for your soul</p>
+          <h1 id="scenic-title">
+            Scenic <span>Destinations</span>
+          </h1>
+        </div>
+      </section>
+
+      <ScrollReveal className="scenic-map-section" aria-label="Scenic destinations map">
+        <div className="scenic-content">
+          <ScenicMap />
+
+          <div className="scenic-list">
+            {destinations.map((destination) => (
+              <article className="scenic-destination" key={destination.id}>
+                <div className="scenic-destination-number">
+                  {destination.id}
+                </div>
+
+                <div className="scenic-destination-copy">
+                  <h2>{destination.name}</h2>
+                  <p>{destination.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </ScrollReveal>
+    </div>
   )
 }
 

@@ -189,3 +189,23 @@
     text-align: center;
   }
 }
+
+/* The map section follows the hero */
+.fishing-map-section {
+  background: #1f2928;
+  min-height: 100svh;
+  padding: clamp(4rem, 10vh, 8rem) clamp(1.25rem, 5.5vw, 5rem);
+}
+
+.fishing-list {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .fishing-list { max-height: 450px; }
+}
+
+@media (max-width: 700px) {
+  .fishing-list { max-height: 350px; }
+}

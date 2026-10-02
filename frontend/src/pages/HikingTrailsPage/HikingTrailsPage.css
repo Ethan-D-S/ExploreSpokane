@@ -84,3 +84,25 @@
     padding: 1.25rem;
   }
 }
+
+/* The map lives below hero */
+.hiking-map-section {
+  background: #1f2928;
+  min-height: 100svh;
+  padding: clamp(4rem, 10vh, 8rem) clamp(1.25rem, 8vw, 8rem);
+}
+
+.hiking-map-section .hiking-message {
+  margin: 0 auto 2rem;
+  max-width: 90rem;
+}
+
+.hiking-map-section .trail-map-frame {
+  margin: 0 auto;
+  max-width: 90rem;
+}
+
+.hiking-map-section .trail-map {
+  height: clamp(420px, 60vh, 650px);
+  width: 100%;
+}
