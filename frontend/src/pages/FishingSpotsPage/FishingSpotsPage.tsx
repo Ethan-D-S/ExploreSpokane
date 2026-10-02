@@ -1,6 +1,7 @@
 import './FishingSpotsPage.css'
 import FishingMap from '../../components/FishingMap/FishingMap.tsx'
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal'
+import ScrollHint from '../../components/ScrollHint/ScrollHint'
 
 const fishingSpots = [
   {
@@ -72,6 +73,7 @@ function FishingSpotsPage() {
         <div className="fishing-heading">
           <p className="eyebrow">Cast a line</p>
           <h1 id="fishing-title">Fishing Spots</h1>
+          <ScrollHint />
         </div>
         <div className="fishing-image" />
       </section>

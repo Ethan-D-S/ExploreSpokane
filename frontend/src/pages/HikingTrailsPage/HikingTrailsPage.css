@@ -11,6 +11,7 @@
   background-size: cover;
   min-height: 100svh;
   padding: clamp(7rem, 14vh, 10rem) clamp(1.25rem, 8vw, 8rem) 5rem;
+  position: relative;
   width: 100%;
 }
 

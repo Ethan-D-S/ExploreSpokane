@@ -1,6 +1,7 @@
 import './ScenicDestinationsPage.css'
 import ScenicMap from '../../components/ScenicMap/ScenicMap.tsx'
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal'
+import ScrollHint from '../../components/ScrollHint/ScrollHint'
 
 const backgroundImages = [
   '/home-background.webp',
@@ -94,6 +95,7 @@ function ScenicDestinationsPage() {
             Scenic <span>Destinations</span>
           </h1>
         </div>
+        <ScrollHint />
       </section>
 
       <ScrollReveal className="scenic-map-section" aria-label="Scenic destinations map">

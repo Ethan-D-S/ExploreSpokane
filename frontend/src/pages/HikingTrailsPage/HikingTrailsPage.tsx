@@ -1,6 +1,7 @@
 import './HikingTrailsPage.css'
 import TrailMap from '../../components/TrailMap/TrailMap.tsx'
 import ScrollReveal from '../../components/ScrollReveal/ScrollReveal'
+import ScrollHint from '../../components/ScrollHint/ScrollHint'
 
 function HikingTrailsPage() {
   return (
@@ -12,7 +13,7 @@ function HikingTrailsPage() {
         <h1 id="hiking-title">
           Hiking <span>Trails</span>
         </h1>
-
+        <ScrollHint />
         </div>
       </section>
 
