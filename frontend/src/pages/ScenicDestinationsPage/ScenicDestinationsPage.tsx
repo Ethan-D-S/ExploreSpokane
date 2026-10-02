@@ -1,6 +1,13 @@
 import './ScenicDestinationsPage.css'
 import ScenicMap from '../../components/ScenicMap/ScenicMap.tsx'
 
+const backgroundImages = [
+  '/home-background.webp',
+  '/Mirabeau-Park--1024x673.webp',
+  '/home-background.webp',
+  '/Mirabeau-Park--1024x673.webp',
+]
+
 const destinations = [
   {
     id: 1,
@@ -71,6 +78,18 @@ function ScenicDestinationsPage() {
       id="scenic-destinations"
       aria-labelledby="scenic-title"
     >
+      <div className="destination-grid">
+        {backgroundImages.map((image, index) => (
+          <div
+            className="destination"
+            key={index}
+            style={{ backgroundImage: `url(${image})` }}
+          />
+        ))}
+      </div>
+
+      <div className="scenic-overlay" />
+
       <div className="scenic-heading">
         <p className="eyebrow">Beautiful places for your soul</p>
 
