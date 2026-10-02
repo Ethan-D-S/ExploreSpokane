@@ -55,15 +55,25 @@ export async function fetchHikingTrails(bbox: typeof SPOKANE_BBOX): Promise<Trai
     .map((feature) => (feature.properties as Record<string, unknown> | null)?.osm_relation_id)
     .filter((id): id is string | number => typeof id === 'string' || typeof id === 'number'))]
 
-  const relationResults = await Promise.allSettled(ids.map(async (id) => {
-    const data = await getJson(`http://localhost:3000/api/trail-relation/${encodeURIComponent(String(id))}`)
-    return asFeatureCollection(data)
-  }))
+  const [relationResults, pathResult] = await Promise.all([
+    Promise.allSettled(ids.map(async (id) => {
+      const data = await getJson(`http://localhost:3000/api/trail-relation/${encodeURIComponent(String(id))}`)
+      return asFeatureCollection(data)
+    })),
+    getJson(`http://localhost:3000/api/hiking-paths?${params}`)
+      .then(asFeatureCollection)
+      .catch((error: unknown) => {
+        console.error('Could not load individual OSM hiking paths:', error)
+        return { type: 'FeatureCollection' as const, features: [] }
+      }),
+  ])
 
   return {
     type: 'FeatureCollection',
-    features: relationResults.flatMap((result) =>
-      result.status === 'fulfilled' ? result.value.features : []),
+    features: [
+      ...relationResults.flatMap((result) => result.status === 'fulfilled' ? result.value.features : []),
+      ...pathResult.features,
+    ],
   }
 }
 
@@ -76,6 +86,7 @@ export function addTrailLayer(map: MapLibreMap, trails: TrailFeatureCollection):
     id: 'hiking-trail-casing',
     type: 'line',
     source: sourceId,
+    filter: ['!', ['has', 'osm_way_id']],
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: {
       'line-color': '#fffaf0',
@@ -87,11 +98,26 @@ export function addTrailLayer(map: MapLibreMap, trails: TrailFeatureCollection):
     id: 'hiking-trail-lines',
     type: 'line',
     source: sourceId,
+    filter: ['!', ['has', 'osm_way_id']],
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: {
       'line-color': '#d6453b',
       'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 16, 4],
       'line-opacity': 1,
+    },
+  }, firstSymbolLayerId)
+
+  map.addLayer({
+    id: 'individual-hiking-paths',
+    type: 'line',
+    source: sourceId,
+    minzoom: 9,
+    filter: ['has', 'osm_way_id'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': '#d6453b',
+      'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.3, 16, 3],
+      'line-opacity': 0.95,
     },
   }, firstSymbolLayerId)
 }
