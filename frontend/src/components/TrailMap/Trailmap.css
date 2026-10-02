@@ -1,18 +1,119 @@
+.trail-map-frame {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  padding: 0.45rem;
+  border: 1px solid rgba(255, 250, 240, 0.68);
+  border-radius: 24px;
+  background: rgba(250, 247, 237, 0.9);
+  box-shadow: 0 24px 60px rgba(10, 22, 20, 0.28);
+}
+
 .trail-map {
   --map-width: 500px;
   --map-height: 350px;
-  --map-radius: 16px;
+  --map-radius: 19px;
 
   width: var(--map-width);
   max-width: 100%;
   height: var(--map-height);
   border-radius: var(--map-radius);
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(37, 53, 45, 0.12);
+}
+
+.trail-map-label {
+  align-items: center;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 253, 246, 0.94);
+  border: 1px solid rgba(45, 63, 52, 0.12);
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(21, 34, 27, 0.16);
+  color: #263a2f;
+  display: flex;
+  gap: 0.7rem;
+  left: 1.2rem;
+  padding: 0.65rem 0.9rem;
+  position: absolute;
+  top: 1.2rem;
+  z-index: 2;
+}
+
+.trail-map-label-icon {
+  align-items: center;
+  background: #e9efe3;
+  border-radius: 11px;
+  color: #537250;
+  display: flex;
+  font-size: 1.55rem;
+  height: 2.4rem;
+  justify-content: center;
+  line-height: 1;
+  width: 2.4rem;
+}
+
+.trail-map-label strong,
+.trail-map-label small {
+  display: block;
+}
+
+.trail-map-label strong {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.trail-map-label small {
+  color: #687369;
+  font-size: 0.72rem;
+  margin-top: 0.15rem;
+}
+
+.trail-map-legend {
+  align-items: flex-start;
+  background: rgba(34, 51, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  bottom: 1rem;
+  color: #fffaf0;
+  display: flex;
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
+  flex-direction: column;
+  gap: 0.4rem;
+  left: 1rem;
+  padding: 0.65rem 0.85rem;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.trail-map-legend-item {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.trail-map-legend-swatch {
+  border-top: 3px solid #c94f3d;
+  box-shadow: 0 -1px 0 #fffaf0;
+  display: inline-block;
+  width: 1.5rem;
 }
 
 @media (max-width: 700px) {
+  .trail-map-frame {
+    padding: 0.3rem;
+    border-radius: 19px;
+  }
+
   .trail-map {
     --map-height: 280px;
+  }
+
+  .trail-map-label {
+    left: 0.8rem;
+    top: 0.8rem;
+    padding: 0.5rem 0.65rem;
   }
 }

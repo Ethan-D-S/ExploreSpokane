@@ -1,23 +1,20 @@
 import { Map as MapLibreMap, addProtocol } from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
+import type { Feature, FeatureCollection, Geometry } from 'geojson'
 
-export interface BoundingBox {
-  min_lat: number
-  min_lng: number
-  max_lat: number
-  max_lng: number
-}
+export const MAP_CENTER: [number, number] = [-117.426, 47.6588]
+export const MAP_ZOOM = 9.5
+export const MAP_STYLE_URL = 'https://api.trailsplits.com/styles/current/trailsplits_openmaptiles_style.json'
 
-export const SPOKANE_BBOX: BoundingBox = {
+export const SPOKANE_BBOX = {
   min_lat: 47.5,
   min_lng: -117.6,
   max_lat: 47.8,
   max_lng: -117.2,
 }
 
-export const MAP_CENTER: [number, number] = [-117.426, 47.6588]
-export const MAP_ZOOM = 10
-export const MAP_STYLE_URL = 'https://api.trailsplits.com/styles/current/trailsplits_openmaptiles_style.json'
+type TrailFeature = Feature<Geometry, Record<string, unknown>>
+type TrailFeatureCollection = FeatureCollection<Geometry, Record<string, unknown>>
 
 let protocolRegistered = false
 
@@ -28,58 +25,73 @@ export function registerPmtilesProtocol(): void {
   protocolRegistered = true
 }
 
-export function buildBboxQuery(bbox: BoundingBox): string {
-  const params = new URLSearchParams({
-    min_lat: String(bbox.min_lat),
-    min_lng: String(bbox.min_lng),
-    max_lat: String(bbox.max_lat),
-    max_lng: String(bbox.max_lng),
-  })
-  return params.toString()
+async function getJson(url: string): Promise<unknown> {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Trail API returned ${response.status} for ${url}`)
+  return response.json()
 }
 
-export async function fetchTrailsGeoJSON(bbox: BoundingBox): Promise<GeoJSON.FeatureCollection> {
-  const query = buildBboxQuery(bbox)
-  const res = await fetch(`http://localhost:3000/api/trails?${query}`)
-  if (!res.ok) throw new Error(`Server responded ${res.status}`)
-  return res.json()
+function asFeatureCollection(value: unknown): TrailFeatureCollection {
+  const data = value as Partial<TrailFeatureCollection> | TrailFeature
+  if (data.type === 'FeatureCollection' && Array.isArray(data.features)) {
+    return data as TrailFeatureCollection
+  }
+  if (data.type === 'Feature' && data.geometry) {
+    return { type: 'FeatureCollection', features: [data as TrailFeature] }
+  }
+  return { type: 'FeatureCollection', features: [] }
 }
 
-export function addTrailLayer(map: MapLibreMap, geojson: GeoJSON.FeatureCollection): void {
-  map.addSource('trails', { type: 'geojson', data: geojson })
-  map.addLayer({
-    id: 'trail-lines',
-    type: 'line',
-    source: 'trails',
-    paint: {
-      'line-color': '#e63946',
-      'line-width': 3,
-    },
-  })
-}
+/** Load full geometry for hiking relations only; the vector tile endpoint combines hiking and cycling. */
+export async function fetchHikingTrails(bbox: typeof SPOKANE_BBOX): Promise<TrailFeatureCollection> {
+  const params = new URLSearchParams({ ...Object.fromEntries(
+    Object.entries(bbox).map(([key, value]) => [key, String(value)]),
+  ), type: 'hiking', limit: '100' })
+  const listData = await getJson(`http://localhost:3000/api/trails?${params}`) as Partial<TrailFeatureCollection>
+  const relations: TrailFeature[] = Array.isArray(listData.features)
+    ? listData.features as TrailFeature[]
+    : []
+  const ids = [...new Set(relations
+    .map((feature) => (feature.properties as Record<string, unknown> | null)?.osm_relation_id)
+    .filter((id): id is string | number => typeof id === 'string' || typeof id === 'number'))]
 
-interface TrailListFeature {
-  properties: { osm_relation_id: number }
-  geometry: GeoJSON.Point
-}
-
-export async function fetchTrailsWithFullGeometry(bbox: BoundingBox): Promise<GeoJSON.FeatureCollection> {
-  // Step 1: get the lightweight list (points only) from the bbox search
-  const listGeoJSON = await fetchTrailsGeoJSON(bbox)
-  const listFeatures = listGeoJSON.features as unknown as TrailListFeature[]
-
-  // Step 2: fetch full geometry for each trail, in parallel
-  const fullFeatures = await Promise.all(
-    listFeatures.map(async (feature) => {
-      const id = feature.properties.osm_relation_id
-      const res = await fetch(`http://localhost:3000/api/trail-relation/${id}`)
-      if (!res.ok) throw new Error(`Relation ${id} responded ${res.status}`)
-      return res.json()
-    })
-  )
+  const relationResults = await Promise.allSettled(ids.map(async (id) => {
+    const data = await getJson(`http://localhost:3000/api/trail-relation/${encodeURIComponent(String(id))}`)
+    return asFeatureCollection(data)
+  }))
 
   return {
     type: 'FeatureCollection',
-    features: fullFeatures,
+    features: relationResults.flatMap((result) =>
+      result.status === 'fulfilled' ? result.value.features : []),
   }
+}
+
+export function addTrailLayer(map: MapLibreMap, trails: TrailFeatureCollection): void {
+  const sourceId = 'hiking-trails'
+  map.addSource(sourceId, { type: 'geojson', data: trails })
+
+  const firstSymbolLayerId = map.getStyle().layers?.find((layer) => layer.type === 'symbol')?.id
+  map.addLayer({
+    id: 'hiking-trail-casing',
+    type: 'line',
+    source: sourceId,
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': '#fffaf0',
+      'line-width': ['interpolate', ['linear'], ['zoom'], 9, 4, 16, 7],
+      'line-opacity': 0.95,
+    },
+  }, firstSymbolLayerId)
+  map.addLayer({
+    id: 'hiking-trail-lines',
+    type: 'line',
+    source: sourceId,
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: {
+      'line-color': '#d6453b',
+      'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 16, 4],
+      'line-opacity': 1,
+    },
+  }, firstSymbolLayerId)
 }

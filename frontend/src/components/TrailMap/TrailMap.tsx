@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react'
-import { Map as MapLibreMap } from 'maplibre-gl'
+import { Map as MapLibreMap, NavigationControl } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import './TrailMap.css'
+import './Trailmap.css'
 import {
-  SPOKANE_BBOX,
   MAP_CENTER,
   MAP_ZOOM,
   MAP_STYLE_URL,
+  SPOKANE_BBOX,
   registerPmtilesProtocol,
-  fetchTrailsWithFullGeometry,
+  fetchHikingTrails,
   addTrailLayer,
 } from './TrailMap'
 
@@ -30,11 +30,16 @@ function TrailMap() {
     })
 
     mapRef.current = map
+    map.addControl(new NavigationControl({ showCompass: false }), 'top-right')
 
     map.on('load', () => {
-      fetchTrailsWithFullGeometry(SPOKANE_BBOX)
-        .then((geojson) => addTrailLayer(map, geojson))
-        .catch((err) => console.error('Failed to load trails:', err))
+      fetchHikingTrails(SPOKANE_BBOX)
+        .then((trails) => {
+          if (mapRef.current === map) addTrailLayer(map, trails)
+        })
+        .catch((error: unknown) => {
+          console.error('Could not load Spokane hiking trails:', error)
+        })
     })
 
     return () => {
@@ -43,7 +48,21 @@ function TrailMap() {
     }
   }, [])
 
-  return <div ref={containerRef} className="trail-map" />
+  return (
+    <div className="trail-map-frame">
+      <div ref={containerRef} className="trail-map" />
+      <div className="trail-map-label" aria-label="Map area: Spokane, Washington">
+        <span className="trail-map-label-icon" aria-hidden="true">⌖</span>
+        <span><strong>Spokane</strong><small>Washington trail network</small></span>
+      </div>
+      <div className="trail-map-legend" role="note" aria-label="Map legend">
+        <span className="trail-map-legend-item">
+          <span className="trail-map-legend-swatch trail-map-legend-swatch--routes" aria-hidden="true" />
+          <span>Hiking trails</span>
+        </span>
+      </div>
+    </div>
+  )
 }
 
 export default TrailMap
