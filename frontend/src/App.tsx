@@ -5,6 +5,7 @@ import WeatherBanner from './components/Weather/WeatherBanner.tsx'
 import HikingTrailsPage from './pages/HikingTrailsPage/HikingTrailsPage'
 import ScenicDestinationsPage from './pages/ScenicDestinationsPage/ScenicDestinationsPage'
 import FishingSpotsPage from './pages/FishingSpotsPage/FishingSpotsPage'
+import ProtectNaturePage from './pages/ProtectNaturePage/ProtectNaturePage'
 import './App.css'
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
     'hiking-trails': <HikingTrailsPage />,
     'scenic-destinations': <ScenicDestinationsPage />,
     'fishing-spots': <FishingSpotsPage />,
+    'protect-nature': <ProtectNaturePage />,
   }[page] ?? <HomePage />
 
   return (

@@ -1,0 +1,30 @@
+.protect-page {
+  align-items: center;
+  background: #1f2928;
+  display: flex;
+  min-height: 100svh;
+  padding: 8rem clamp(1.25rem, 10vw, 10rem);
+}
+
+.protect-content { max-width: 42rem; }
+
+.protect-page h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 0.95;
+  margin: 0 0 1.5rem;
+}
+
+.protect-page p:not(.eyebrow) {
+  font-family: Arial, sans-serif;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  line-height: 1.5;
+  margin: 0 0 2rem;
+}
+
+.protect-page a {
+  color: inherit;
+  font-family: Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}

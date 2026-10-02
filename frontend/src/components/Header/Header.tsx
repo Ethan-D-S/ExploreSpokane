@@ -4,7 +4,7 @@ const navigationItems = [
   { id: 'hiking-trails', label: 'Hiking Trails', href: '#hiking-trails' },
   { id: 'scenic-destinations', label: 'Scenic Destinations', href: '#scenic-destinations' },
   { id: 'fishing-spots', label: 'Fishing Spots', href: '#fishing-spots' },
-  { id: 'help-center', label: 'Help Center', href: '#' },
+  { id: 'protect-nature', label: 'Protect Nature', href: '#protect-nature' },
 ]
 
 function Header() {
