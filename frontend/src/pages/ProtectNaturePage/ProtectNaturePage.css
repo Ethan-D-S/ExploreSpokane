@@ -1,9 +1,24 @@
+
 .protect-page {
   align-items: center;
   background: #1f2928;
   display: flex;
   min-height: 100svh;
   padding: 8rem clamp(1.25rem, 10vw, 10rem);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(16, 28, 26, 0.6),
+      rgba(16, 28, 26, 0.18) 45%,
+      rgba(16, 28, 26, 0.78)
+    ),
+    url('/photos/mountSpokane.jpg');
+  background-position: center;
+  background-size: cover;
+  min-height: 100svh;
+  padding: clamp(7rem, 14vh, 10rem) clamp(1.25rem, 8vw, 8rem) 5rem;
+  position: relative;
+  width: 100%;
 }
 
 .protect-content { max-width: 42rem; }

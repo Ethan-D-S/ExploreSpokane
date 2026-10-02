@@ -20,10 +20,10 @@
 
 .fishing-image {
   width: 100%;
-  aspect-ratio: 3.2 / 1;
+  aspect-ratio: 3.2 / 1.5;
   background-image:
     linear-gradient(rgba(22, 35, 34, 0.08), rgba(22, 35, 34, 0.08)),
-    url('/photos/bridge.jpg');
+    url('/photos/riverbed.jpg');
   background-position: center;
   background-size: cover;
   border-radius: 16px;

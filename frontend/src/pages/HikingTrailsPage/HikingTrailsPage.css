@@ -6,7 +6,7 @@
       rgba(16, 28, 26, 0.18) 45%,
       rgba(16, 28, 26, 0.78)
     ),
-    url('/photos/riverbed.jpg');
+    url('/photos/river.jpg');
   background-position: center;
   background-size: cover;
   min-height: 100svh;
